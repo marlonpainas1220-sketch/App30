@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Gerador de Fofocas TikTok</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🔥 Gerador de Fofocas TikTok 🔥</h1>
+            <p class="subtitle">Crie conteúdo incrível para sua página de fofocas!</p>
+        </header>
+
+        <main class="main-content">
+            <div class="controls">
+                <label for="gossip-count" class="label">Quantas fofocas você quer gerar?</label>
+                <div class="input-group">
+                    <input type="number" id="gossip-count" min="1" max="10" value="3" class="input-number">
+                    <button id="generate-btn" class="btn-generate">✨ Gerar Fofocas</button>
+                </div>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Gerando fofocas incríveis...</p>
+            </div>
+
+            <div id="results" class="results"></div>
+
+            <div class="tips">
+                <h3>💡 Dicas de uso:</h3>
+                <ul>
+                    <li>✅ Copie as fofocas e cole no seu TikTok</li>
+                    <li>✅ Personalize com seus próprios emojis</li>
+                    <li>✅ Adicione hashtags relevantes</li>
+                    <li>✅ Use voz dramática nos vídeos</li>
+                    <li>✅ Acompanhe com imagens ou vídeos relacionados</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💖 Feito com amor para criadores de conteúdo</p>
+            <p class="disclaimer">⚠️ Este é um gerador de conteúdo fictício para entretenimento. Use com responsabilidade!</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
