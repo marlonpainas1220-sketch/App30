@@ -73,52 +73,83 @@ document.addEventListener('DOMContentLoaded', function() {
         const card = document.createElement('div');
         card.className = 'gossip-card';
         
+        // Escape HTML to prevent XSS
+        const escapedGossip = gossip
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+        
         card.innerHTML = `
             <span class="gossip-number">Fofoca #${number}</span>
-            <p class="gossip-text">${gossip}</p>
+            <p class="gossip-text">${escapedGossip}</p>
             <div class="gossip-actions">
-                <button class="btn-copy" onclick="copyToClipboard(this, \`${gossip.replace(/`/g, '\\`')}\`)">
+                <button class="btn-copy" data-gossip="${escapedGossip}">
                     📋 Copiar
                 </button>
             </div>
         `;
+
+        // Add event listener for copy button
+        const copyBtn = card.querySelector('.btn-copy');
+        copyBtn.addEventListener('click', function() {
+            const text = this.getAttribute('data-gossip')
+                .replace(/&amp;/g, '&')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&quot;/g, '"')
+                .replace(/&#039;/g, "'");
+            copyToClipboard(this, text);
+        });
 
         return card;
     }
 });
 
 // Função global para copiar texto
-function copyToClipboard(button, text) {
-    // Criar elemento temporário
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    
-    // Selecionar e copiar
-    textarea.select();
-    textarea.setSelectionRange(0, 99999); // Para mobile
-    
+async function copyToClipboard(button, text) {
     try {
-        document.execCommand('copy');
-        
-        // Feedback visual
-        const originalText = button.innerHTML;
-        button.innerHTML = '✅ Copiado!';
-        button.classList.add('copied');
-        
-        setTimeout(() => {
-            button.innerHTML = originalText;
-            button.classList.remove('copied');
-        }, 2000);
+        // Try modern Clipboard API first
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showCopySuccess(button);
+        } else {
+            // Fallback for older browsers
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            
+            textarea.select();
+            textarea.setSelectionRange(0, 99999); // Para mobile
+            
+            const successful = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            if (successful) {
+                showCopySuccess(button);
+            } else {
+                throw new Error('Copy command failed');
+            }
+        }
     } catch (err) {
         console.error('Erro ao copiar:', err);
         alert('Não foi possível copiar. Tente selecionar o texto manualmente.');
     }
+}
+
+// Função para mostrar feedback de cópia bem-sucedida
+function showCopySuccess(button) {
+    const originalText = button.innerHTML;
+    button.innerHTML = '✅ Copiado!';
+    button.classList.add('copied');
     
-    // Remover elemento temporário
-    document.body.removeChild(textarea);
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.classList.remove('copied');
+    }, 2000);
 }
 
 // Adicionar animação suave aos elementos quando aparecem

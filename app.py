@@ -13,7 +13,7 @@ GOSSIP_TEMPLATES = [
     "🔥 BOMBA! {celebrity1} foi visto(a) com {celebrity2} em {location}! O que será que está rolando? 👀",
     "😱 CHOCANTE: {celebrity1} confirmou o término com {celebrity2}! Os fãs estão devastados! 💔",
     "✨ EXCLUSIVO: {celebrity1} está preparando algo GRANDE! Será que vem {project} por aí? 🎬",
-    "🎭 POLÊMICA! {celebrity1} causou ao {action} em {location}! A internet não perdoa! 😤",
+    "🎭 POLÊMICA! {celebrity1} causou ao fazer {action} em {location}! A internet não perdoa! 😤",
     "💍 CASOU! {celebrity1} e {celebrity2} disseram SIM! Casamento secreto em {location}! 🥰",
     "🎉 FESTA BOMBOU! {celebrity1} reuniu famosos em {location}! Veja quem estava lá! 🍾",
     "👶 GRAVIDEZ? {celebrity1} apareceu com barriguinha suspeita em {location}! Será? 🤰",
