@@ -73,35 +73,29 @@ document.addEventListener('DOMContentLoaded', function() {
         const card = document.createElement('div');
         card.className = 'gossip-card';
         
-        // Escape HTML to prevent XSS
-        const escapedGossip = gossip
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+        // Create elements safely
+        const numberSpan = document.createElement('span');
+        numberSpan.className = 'gossip-number';
+        numberSpan.textContent = `Fofoca #${number}`;
         
-        card.innerHTML = `
-            <span class="gossip-number">Fofoca #${number}</span>
-            <p class="gossip-text">${escapedGossip}</p>
-            <div class="gossip-actions">
-                <button class="btn-copy" data-gossip="${escapedGossip}">
-                    📋 Copiar
-                </button>
-            </div>
-        `;
-
-        // Add event listener for copy button
-        const copyBtn = card.querySelector('.btn-copy');
+        const textPara = document.createElement('p');
+        textPara.className = 'gossip-text';
+        textPara.textContent = gossip;
+        
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'gossip-actions';
+        
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn-copy';
+        copyBtn.textContent = '📋 Copiar';
         copyBtn.addEventListener('click', function() {
-            const text = this.getAttribute('data-gossip')
-                .replace(/&amp;/g, '&')
-                .replace(/&lt;/g, '<')
-                .replace(/&gt;/g, '>')
-                .replace(/&quot;/g, '"')
-                .replace(/&#039;/g, "'");
-            copyToClipboard(this, text);
+            copyToClipboard(this, gossip);
         });
+        
+        actionsDiv.appendChild(copyBtn);
+        card.appendChild(numberSpan);
+        card.appendChild(textPara);
+        card.appendChild(actionsDiv);
 
         return card;
     }
